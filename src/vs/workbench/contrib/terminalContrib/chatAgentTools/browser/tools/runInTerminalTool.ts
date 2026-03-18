@@ -933,13 +933,13 @@ export class RunInTerminalTool extends Disposable implements IToolImpl {
 
 				// if the command is wrapped in a sandbox, we will not show the command. This is because the sandbox may add additional commands that are not relevant to the user, and the output will provide more context about what is running.
 				let resultText = (
-					didSandboxWrapCommand ? ''
+					didSandboxWrapCommand
+						? `Command is running in terminal with ID=${termId}`
 						: didUserEditCommand
 							? `Note: The user manually edited the command to \`${command}\`, and that command is now running in terminal with ID=${termId}`
 							: didToolEditCommand
 								? `Note: The tool simplified the command to \`${command}\`, and that command is now running in terminal with ID=${termId}`
 								: `Command is running in terminal with ID=${termId}`
-				);
 				if (pollingResult && pollingResult.modelOutputEvalResponse) {
 					resultText += `\n\ The command became idle with output:\n${pollingResult.modelOutputEvalResponse}`;
 				} else if (pollingResult) {
